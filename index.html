@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>¿Me perdonas?</title>
+
+    <style>
+        body {
+            font-family: "Comic Sans MS", Arial, sans-serif;
+            text-align: center;
+            margin-top: 40px;
+            background: linear-gradient(135deg, #ffd6e8, #ffeef7);
+            color: #d63384;
+            overflow-x: hidden;
+        }
+
+        h1 {
+            font-size: 40px;
+            text-shadow: 2px 2px #ffb3d9;
+            margin-bottom: 20px;
+        }
+
+        #gatoTriste, #gatoFeliz {
+            width: 250px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0px 4px 10px #ffb3d9);
+            transition: 0.5s;
+        }
+
+        #gatoFeliz {
+            display: none;
+            /* Quitamos position absolute para que no se amontone */
+        }
+
+        #message {
+            display: none;
+            font-size: 26px;
+            margin-top: 25px;
+            color: #ff4da6;
+            font-weight: bold;
+            animation: aparecer 0.6s ease-in-out;
+        }
+
+        #buttons button {
+            padding: 12px 25px;
+            font-size: 22px;
+            margin: 15px;
+            cursor: pointer;
+            border: none;
+            border-radius: 25px;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        #siButton {
+            background-color: #ff66b3;
+            color: white;
+            box-shadow: 0px 4px 10px #ff99cc;
+        }
+
+        #siButton:hover {
+            background-color: #ff3385;
+        }
+
+        #noButton {
+            background-color: #ffb3d9;
+            color: white;
+            box-shadow: 0px 4px 10px #ffcced;
+            position: relative;
+        }
+
+        .corazon {
+            position: fixed;
+            font-size: 20px;
+            animation: caer 4s linear forwards;
+            opacity: 0.9;
+        }
+
+        @keyframes caer {
+            from { transform: translateY(-20px) rotate(0deg); }
+            to { transform: translateY(100vh) rotate(360deg); }
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+
+    <script>
+        const tristes = [
+            "triste1.png",
+            "triste2.png",
+            "triste3.png"
+        ];
+
+        const frasesNo = [
+            "¿Segura? 🥺",
+            "Ándale di que sí 😭💕",
+            "Andaaaa 💗",
+            "Yo sé que sí quieres 🥺",
+            "Di que síiii 💞",
+            "No me digas que no 😭💘"
+        ];
+
+        window.onload = function() {
+            cambiarGatitoTriste();
+        };
+
+        function cambiarGatitoTriste() {
+            const random = tristes[Math.floor(Math.random() * tristes.length)];
+            document.getElementById("gatoTriste").src = random;
+        }
+
+        function showThankYouMessage() {
+            document.getElementById("message").innerText = "Esooooooooooooo Te Quiero Muchoo 💖";
+            document.getElementById("message").style.display = "block";
+
+            document.getElementById("gatoTriste").style.display = "none";
+            document.getElementById("gatoFeliz").style.display = "block";
+
+            document.getElementById("buttons").style.display = "none"; // Ocultamos los botones
+
+            crearCorazones();
+        }
+
+        function noPressed() {
+            const frase = frasesNo[Math.floor(Math.random() * frasesNo.length)];
+            document.getElementById("message").innerText = frase;
+            document.getElementById("message").style.display = "block";
+
+            const siBtn = document.getElementById("siButton");
+            let size = parseFloat(window.getComputedStyle(siBtn).fontSize);
+            siBtn.style.fontSize = (size + 3) + "px";
+            siBtn.style.padding = "15px 30px";
+
+            cambiarGatitoTriste();
+        }
+
+        function crearCorazones() {
+            for (let i = 0; i < 40; i++) {
+                let c = document.createElement("div");
+                c.classList.add("corazon");
+                c.innerHTML = "💖";
+                c.style.left = Math.random() * 100 + "vw";
+                c.style.top = "-20px";
+                c.style.fontSize = (20 + Math.random() * 20) + "px";
+                c.style.animationDuration = (2 + Math.random() * 3) + "s";
+                document.body.appendChild(c);
+
+                setTimeout(() => c.remove(), 5000);
+            }
+        }
+    </script>
+</head>
+
+<body>
+
+    <h1>¿Me perdonas? 🥺💖</h1>
+
+    <!-- Imagen dinámica (gatito triste) -->
+    <img id="gatoTriste" src="" alt="Gatito triste">
+
+    <!-- Imagen final (gatito feliz) -->
+    <img id="gatoFeliz" src="feli.png" alt="Gatito feliz">
+
+    <div id="buttons">
+        <button id="siButton" onclick="showThankYouMessage()">Sí 💞</button>
+        <button id="noButton" onclick="noPressed()">No 😔</button>
+    </div>
+
+    <div id="message"></div>
+
+</body>
+</html>
